@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Farms Contract Expiration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:#ffffff;
+      color:#111827;
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .dashboard{
+      width:100%;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+      box-sizing:border-box;
+    }
+
+    .logo{
+      max-width:420px;
+      margin-bottom:40px;
+    }
+
+    h1{
+      font-size:64px;
+      margin:10px 0 40px 0;
+      letter-spacing:1px;
+    }
+
+    #countdown{
+      font-size:120px;
+      font-weight:bold;
+      letter-spacing:4px;
+    }
+
+    @media (max-width:1200px){
+      h1{font-size:42px;}
+      #countdown{font-size:72px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Strategic Grounds Management Logo -->
+    <img src="SG-logoRevision_2019 (1).png" alt="Strategic Grounds Management Logo" class="logo" />
+
+    <h1>Royal Farms Contract Expiration</h1>
+    <div id="countdown">Loading...</div>
+  </div>
+
+  <script>
+    const targetDate = new Date("April 30, 2026 00:00:00").getTime();
+
+    const countdownEl = document.getElementById("countdown");
+
+    function updateCountdown(){
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if(distance <= 0){
+        countdownEl.innerHTML = "EXPIRED";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+  </script>
+</body>
+</html>
